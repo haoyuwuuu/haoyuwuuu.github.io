@@ -21,16 +21,15 @@ html {
           animation-delay: 0.15s;
   z-index: 20;
 
+  /* As wide as the text column of the homepage and the blog, in the middle of the page,
+     so the links start where that column's text starts. */
   &__inner-wrap {
-    @include container;
     @include clearfix;
+    max-width: calc(#{$content-width} + 2em);  // the column plus the padding on both sides
     height: 100%;
+    margin: 0 auto;
     padding: 0 1em;
     font-family: $sans-serif-narrow;
-
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
 
     nav {
       z-index: 10;

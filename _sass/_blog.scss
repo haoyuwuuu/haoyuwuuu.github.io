@@ -1,12 +1,12 @@
 /* ==========================================================================
    BLOG
-   The blog pages (_layouts/blog.html and the pages built on it): one narrow
+   The blog pages (_layouts/blog.html and the pages built on it): one
    reading column on the site's white background, in the fonts GitHub uses, with
    warm accents. Every rule sits under body.blog, so the rest of the site is not
    affected.
    ========================================================================== */
 
-$blog-width       : 720px;    // the text column; the page is centred around it
+$blog-width       : $content-width;  // the text column, as wide as the homepage's (_variables.scss)
 $blog-name-size   : 1.75rem;  // the blog's name at the top of every blog page
 $blog-chip-gap    : 0.5rem;   // between tag chips, across and down
 $blog-tint        : #f5f0e8;  // code, tag chips

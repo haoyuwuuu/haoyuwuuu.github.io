@@ -1,0 +1,211 @@
+/* ==========================================================================
+   HOMEPAGE
+   _layouts/home.html: one column in the middle of the page. At its top are the
+   author's name, with the bio and employer beside it, and the links under them;
+   the photo is on the right.
+   ========================================================================== */
+
+@use "sass:math";
+
+$home-photo-size  : 180px;
+$home-photo-small : 96px;   // the photo on a narrow screen
+$home-photo-tiny  : 80px;   // and on the smallest phones
+$home-role-gap    : 1.25rem; // from the name to the line beside it, and from that line to the text
+$home-name-size       : $type-size-1;  // the name
+$home-name-size-small : $type-size-2;  // the name on a narrow screen
+$home-role-size       : 0.9em;         // the bio and employer beside it
+$home-text-size       : 16px;          // the intro and the text below: the site's size on phones,
+                                       // a step below its 18px on wider screens
+
+.home {
+  max-width: calc(#{$content-width} + 2em);  // the column plus the padding on both sides
+  margin: 2.5em auto 0;
+  padding: 0 1em;
+  animation: intro 0.3s both;
+  animation-delay: 0.35s;
+}
+
+/* The heading, the links and the intro share the left column, the photo takes the
+   right one. The empty rows above and below take any height the photo adds, so the
+   three stay together in the middle of the photo's height. On a narrow screen the
+   links and the intro use the full width under both. */
+.home__content {
+  font-size: $home-text-size;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    ".       photo"
+    "heading photo"
+    "links   photo"
+    "summary photo"
+    ".       photo";
+  column-gap: 2em;
+  margin-bottom: 2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid $border-color;
+
+  @media (max-width: $small) {
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "heading photo"
+      "links   links"
+      "summary summary";
+    align-items: center;
+    column-gap: 1em;
+  }
+}
+
+/* The name, then the bio and employer on two lines, with a thin line between them.
+   Where they have no room beside the name they go under it. The thin line then sits
+   just left of the column, where it is clipped away, so they line up with the name. */
+.home-intro__heading {
+  grid-area: heading;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;       // for browsers without "last baseline"
+  align-items: last baseline;
+  row-gap: 0.5em;
+  overflow-x: clip;
+}
+
+.home-intro__name {
+  margin: 0 (2 * $home-role-gap) 0 0;
+  font-size: $home-name-size;
+  font-weight: normal;
+  line-height: 1.1;
+
+  @media (max-width: $small) {
+    font-size: $home-name-size-small;
+  }
+}
+
+/* The two lines beside the name span its height, whatever the font: the second
+   line shares the name's baseline (the "last baseline" above), and the lines are
+   one cap height of the name apart less one of their own, so the first line's
+   capitals start level with the name's. A cap here is the cap height of this
+   text, smaller than the name's by the ratio of the two font sizes.
+   On a narrow screen the name is smaller, and lines spanning its height would
+   nearly touch, so there they always go under the name, spaced as usual. */
+.home-intro__role {
+  margin: 0 0 0 calc(-#{$home-role-gap} - 1px);
+  padding-left: $home-role-gap;
+  border-left: 1px solid mix(#fff, $gray, 60%);
+  font-size: $home-role-size;
+  line-height: 1.25;  // for browsers without the cap unit
+  line-height: (math.div($home-name-size, $home-role-size) - 1) * 1cap;
+
+  @media (max-width: $small) {
+    flex-basis: 100%;
+    line-height: 1.35;
+  }
+}
+
+.home-intro__line {
+  display: block;
+}
+
+.home-intro__bio {
+  color: $darker-gray;
+}
+
+.home-intro__pronouns {
+  color: $gray;
+}
+
+/* The intro: a sentence or two, with its links underlined as in the text below. */
+.home-intro__summary {
+  grid-area: summary;
+  margin-top: 0.75em;
+  font-size: $home-text-size;
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* Plain text links in a row, in the site's link colour. The shared list
+   (_includes/author-links.html) has an icon in each link, for the sidebar;
+   they are not shown here. */
+.home-intro__links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.25em;
+  margin: 1em 0 0;
+  padding: 0;
+  font-size: $home-role-size;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    color: $link-color;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: $link-color-hover;
+      text-decoration: underline;
+    }
+  }
+
+  i {
+    display: none;
+  }
+}
+
+.home-intro__photo {
+  grid-area: photo;
+  width: $home-photo-size;
+  height: $home-photo-size;
+  padding: 5px;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  object-fit: cover;
+
+  @media (max-width: $small) {
+    width: $home-photo-small;
+    height: $home-photo-small;
+    padding: 3px;
+  }
+
+  /* the smallest phones: leave the name room for one line */
+  @media (max-width: 400px) {
+    width: $home-photo-tiny;
+    height: $home-photo-tiny;
+  }
+}
+
+/* The lists of publications and projects, as _pages/about.md marks them with
+   "{: .publications}" and "{: .projects}": no bullets, a gap between entries, and
+   the links ([Paper], [Code]) in the link colour without the underline the rest
+   of the text gives links. */
+.publications,
+.projects {
+  margin: 0 0 1.5em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 1.25em;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+}

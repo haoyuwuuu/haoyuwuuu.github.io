@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{% comment %}
+  The homepage: one column in the middle of the page. At its top are the author's name, with the
+  bio and employer on two lines beside it, then the links (all from "author" in _config.yml) and
+  the page's "intro" (Markdown, from its header), with the photo on the right; the page's own
+  text follows below. The page's title is used only for the browser tab, since the name is the
+  heading here. Styles are in _sass/_home.scss.
+{% endcomment %}
+{% include base_path %}
+{% assign author = site.author %}
+
+<main class="home" role="main">
+  <header class="home-intro" itemscope itemtype="http://schema.org/Person">
+    <div class="home-intro__heading">
+      <h1 class="home-intro__name" itemprop="name">{{ author.name }}</h1>
+      {% if author.bio or author.employer or author.pronouns %}
+      <p class="home-intro__role">
+        {% if author.bio or author.pronouns %}
+        <span class="home-intro__line">
+          {% if author.bio %}<span class="home-intro__bio" itemprop="jobTitle">{{ author.bio }}</span>{% endif %}
+          {% if author.pronouns %}<span class="home-intro__pronouns">({{ author.pronouns }})</span>{% endif %}
+        </span>
+        {% endif %}
+        {% if author.employer %}<span class="home-intro__line" itemprop="affiliation">{{ author.employer }}</span>{% endif %}
+      </p>
+      {% endif %}
+    </div>
+
+    <ul class="home-intro__links">
+      {% include author-links.html %}
+    </ul>
+
+    {% if page.intro %}
+    <div class="home-intro__summary" itemprop="description">{{ page.intro | markdownify }}</div>
+    {% endif %}
+
+    {% if author.avatar %}
+    {% if author.avatar contains "://" %}{% assign avatar = author.avatar %}{% else %}{% assign avatar = author.avatar | prepend: "/images/" | prepend: base_path %}{% endif %}
+    <img class="home-intro__photo" src="{{ avatar }}" alt="{{ author.name }}" itemprop="image">
+    {% endif %}
+  </header>
+
+  <section class="page__content home__content">
+    {{ content }}
+  </section>
+</main>

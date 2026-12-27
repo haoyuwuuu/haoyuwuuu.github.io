@@ -27,25 +27,18 @@ author:
   employer: "Australian National University"
   uri: # URL
   email: "haoyu.wu@anu.edu.au"
-  # email: "cocodery@outlook.com"
-
-  # Academic websites
-  googlescholar: # URL
-  orcid: https://orcid.org/0009-0002-1880-8641
-  arxiv: # URL
 
   # Repositories and software development
   github: "haoyuwuuu"
 
+  # Academic websites
+  googlescholar: https://scholar.google.com/citations?view_op=list_works&hl=en&user=ZHuzN44AAAAJ
+  orcid: https://orcid.org/0009-0002-1880-8641
+  arxiv: # URL
+
   # Social media
-  # twitter: haoyuwu_pl # Username
-  facebook: # Username
-  instagram: # Username
+  twitter: haoyuwuuu # Username
   linkedin: haoyu-wu-27541237a # Username
-  mastodon: # URL
-  telegram: # URL
-  youtube: # Username
-  zhihu: # URL
 
 # Site Settings
 future: true
